@@ -1,0 +1,36 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+record Person(string Name, int Age, string City);
+
+class Program
+{
+    static async Task Main()
+    {
+        var people = new List<Person>
+        {
+            new("Alice", 34, "Ottawa"),
+            new("Bob", 28, "Toronto"),
+            new("Chloé", 41, "Montreal"),
+            new("Dev", 22, "Ottawa"),
+            new("Esi", 37, "Toronto"),
+        };
+
+        // LINQ: group by city, show average age
+        var byCity = people
+            .GroupBy(p => p.City)
+            .Select(g => new { City = g.Key, Avg = g.Average(p => p.Age), Count = g.Count() })
+            .OrderByDescending(x => x.Avg);
+
+        foreach (var c in byCity)
+            Console.WriteLine($"{c.City,-10} avg age {c.Avg:F1} ({c.Count} people)");
+
+        // Pattern matching with a switch expression
+        foreach (var p in people)
+        {
+            string label = p.Age switch
+            {
+                < 25 => "young",
+                < 40 =>
