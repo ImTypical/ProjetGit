@@ -33,4 +33,10 @@ class Program
             string label = p.Age switch
             {
                 < 25 => "young",
-                < 40 =>
+                < 40 => "middle-aged",
+                _ => "senior"
+            };
+            Console.WriteLine($"{p.Name} is {label}");
+
+        }
+        // Asynchronous processing with Task.WhenAll
